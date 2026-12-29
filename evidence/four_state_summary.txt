@@ -1,4 +1,4 @@
-# 四态实跑 evidence（2026-12-29T14:00:11+08:00）
+# 四态实跑 evidence（定稿批次；不声明绝对日期）
 
 - reference (03_reference) → exit 0；15 passed / 0 failed
 - starter (02_starter) → exit 1；4 passed / 11 failed

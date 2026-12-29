@@ -1,515 +1,520 @@
 {
- "schema": "source-manifest/1.0",
- "generated_at": "2026-12-29T14:09:25+08:00",
- "root": "20245/pkg",
- "count": 100,
- "total_bytes": 275751,
- "excluded": [
-  "evidence/07_sources.txt",
-  "evidence/SHA256SUMS.txt",
-  "source-manifest.json",
-  "verify_sources.py"
- ],
- "files": [
-  {
-   "path": ".dockerignore",
-   "sha256": "c354c679a8c66bd994304afd14caa027f06aec242e0491cdad3d529b7c3dd1aa",
-   "bytes": 127
-  },
-  {
-   "path": "01_requirement/AC.md",
-   "sha256": "6567950c970c8995efeac74da907c08b26dbc86f82d2f5c345f9c56eeb15378e",
-   "bytes": 3455
-  },
-  {
-   "path": "01_requirement/REQ.md",
-   "sha256": "f9767c34a5dbb35f7ca65e76d146b82fd37ec4057713f6dbca9b9fd05c8dc721",
-   "bytes": 2126
-  },
-  {
-   "path": "01_requirement/需求说明.md",
-   "sha256": "235e82cc05c0757c5d64afbd620c02474475d5c14031f9da5701f80f851c9d00",
-   "bytes": 5535
-  },
-  {
-   "path": "02_starter/FIX_LOG.md",
-   "sha256": "ba8af775c86751e786d9ee23d9bad0a486f7ccda61dcc3701bec9866e3941d59",
-   "bytes": 691
-  },
-  {
-   "path": "02_starter/README.md",
-   "sha256": "faebf1dcfaba274ee945777011ff20069f4f015b15ae96e91cc12edd948124d7",
-   "bytes": 406
-  },
-  {
-   "path": "02_starter/cmd/api/main.go",
-   "sha256": "b5782af8c15d96a7a1cf2abb070151b9494f7c624f139b1e558a6f2f04e7f73a",
-   "bytes": 612
-  },
-  {
-   "path": "02_starter/go.mod",
-   "sha256": "5093b17cabc9c9c45f86179f94ed7028e190b906f108f37ac01a40affe4d0668",
-   "bytes": 23
-  },
-  {
-   "path": "02_starter/internal/httpapi/handler.go",
-   "sha256": "9a8f622102b01994a9f0dcf3456780bf3ffb360967da3af20d2002ffc220d3f7",
-   "bytes": 6647
-  },
-  {
-   "path": "02_starter/internal/repo/telemetry.go",
-   "sha256": "e6e64bf048139cf8932629c928dfdfe81511f62a2e32027e400cd828210e0cdf",
-   "bytes": 4531
-  },
-  {
-   "path": "03_reference/cmd/api/main.go",
-   "sha256": "b5782af8c15d96a7a1cf2abb070151b9494f7c624f139b1e558a6f2f04e7f73a",
-   "bytes": 612
-  },
-  {
-   "path": "03_reference/go.mod",
-   "sha256": "5093b17cabc9c9c45f86179f94ed7028e190b906f108f37ac01a40affe4d0668",
-   "bytes": 23
-  },
-  {
-   "path": "03_reference/internal/httpapi/handler.go",
-   "sha256": "c09ac3d21a8c63533268a1decade9670a30a206777fa4cd5750170fc3930ddac",
-   "bytes": 7125
-  },
-  {
-   "path": "03_reference/internal/repo/telemetry.go",
-   "sha256": "e6e64bf048139cf8932629c928dfdfe81511f62a2e32027e400cd828210e0cdf",
-   "bytes": 4531
-  },
-  {
-   "path": "03_reference/starter_to_reference.diff",
-   "sha256": "311b8f5561e99d1d0bc2d00800400b4973402c148a8e01386003c94aabc8601b",
-   "bytes": 4243
-  },
-  {
-   "path": "04_verifier/REVIEW.md",
-   "sha256": "60114191acf081331ec91bd87580765b2603f7aaf0114582bd249ccedbe258c2",
-   "bytes": 1461
-  },
-  {
-   "path": "04_verifier/rubric.md",
-   "sha256": "5e798348ff053d5b7d681cba671539b186cdd8b10584ac5c9e7abf4bb5d342ad",
-   "bytes": 4804
-  },
-  {
-   "path": "04_verifier/run_verifier.py",
-   "sha256": "0332b1a19f60920343be138b317fa12bb1ce36273cdaa8fd0dae5c4915f3660f",
-   "bytes": 2829
-  },
-  {
-   "path": "04_verifier/verifier_test.go",
-   "sha256": "92d5d2ad71675de39d5ba944197cbaad0048b9bd920fd2712e7c2c440707d316",
-   "bytes": 15006
-  },
-  {
-   "path": "05_license/LICENSE",
-   "sha256": "57a539600969819075dfc3e9a3af0ecce83f6da5ae9a425ff7faf8f54553f8c0",
-   "bytes": 1092
-  },
-  {
-   "path": "05_license/来源说明.md",
-   "sha256": "796d2807f6b05a5f736b311f2dd088a3298994ea997c9861a7ca62972dc7c82d",
-   "bytes": 2138
-  },
-  {
-   "path": "Dockerfile",
-   "sha256": "f7e076a0c1c201d2b48157a30a662657de436a4a04c906f7939c5ed363f40bc4",
-   "bytes": 1372
-  },
-  {
-   "path": "PROVENANCE.md",
-   "sha256": "e04f19427c07c553c01bfe56513ab91c2c0959ec76705984dc6f6003314756bb",
-   "bytes": 3974
-  },
-  {
-   "path": "README.md",
-   "sha256": "8517f041b5e6709a1527abde8093903f28bf040ddd45cf406776e2bfec4ff55f",
-   "bytes": 5598
-  },
-  {
-   "path": "RIGHTS.md",
-   "sha256": "5074c450aaf4a56ac4a8a55c6afc671b63c3a9585e6e5c53bca095297e6d489e",
-   "bytes": 2624
-  },
-  {
-   "path": "RUN_LOG.md",
-   "sha256": "c62458b7d4f21f25fbda25853aa777362fdd8b144aaf182ebbc42fbdb7e971e1",
-   "bytes": 5292
-  },
-  {
-   "path": "SOURCES.md",
-   "sha256": "09f92f0a693fe5cc3ce2818738aa7bce5e2cd0d80d263cf74be1629d2b576770",
-   "bytes": 2969
-  },
-  {
-   "path": "docs/BLOCKING_CRITERIA.md",
-   "sha256": "ae93e3a40b127c7248c76280394839d50d0db5a63503f75647ea0a5687ad4ebb",
-   "bytes": 1507
-  },
-  {
-   "path": "docs/MODEL_TRIAL.md",
-   "sha256": "4469842a122d3e058849a8969b6c2371e5824dbcc184851887b6dc22d04626e4",
-   "bytes": 1039
-  },
-  {
-   "path": "docs/RUBRIC.md",
-   "sha256": "7f7bba393634b6537ba8a7a76c94c4cd21bd4e0b2817756bb6afa1a8090e986a",
-   "bytes": 1267
-  },
-  {
-   "path": "evidence/01_reference.txt",
-   "sha256": "0091b8682bfb8bf2be9499486ca53d5e1859b55e63bdb57e9b44f85fbddf29d9",
-   "bytes": 258
-  },
-  {
-   "path": "evidence/02_starter.txt",
-   "sha256": "35992caa8ff46a9f088b34620de50060d54b75d04c0cb215c3f6eab4ffeb04a4",
-   "bytes": 1804
-  },
-  {
-   "path": "evidence/03_alt_and_semi.txt",
-   "sha256": "3aecb10da019a797eba5022092791d7c048e9af645c7d8999646242ce7fb1e93",
-   "bytes": 3338
-  },
-  {
-   "path": "evidence/04_matrix.txt",
-   "sha256": "0c3145c05f8ff467b5fcc7f4e7f550dcbc8ae7342993514853debe4edc37ef24",
-   "bytes": 3698
-  },
-  {
-   "path": "evidence/05_env.txt",
-   "sha256": "ab39209401a131f39af3e80abe7a92588c9e2662910aac1921b785a42962f040",
-   "bytes": 1415
-  },
-  {
-   "path": "evidence/06_review.txt",
-   "sha256": "690fca4b0ecaf821271bc96ce183492e768b49bfc079782155c7c1f0aa862e37",
-   "bytes": 481
-  },
-  {
-   "path": "evidence/four_state_summary.txt",
-   "sha256": "e5353c623c3f3eb3fe201c541f6fa5bf028e8e1405990a2e0dbe3f5cd1baf930",
-   "bytes": 1148
-  },
-  {
-   "path": "evidence/manifest.json",
-   "sha256": "03a6baa02ace1bf66ecdc52f85d4dab597b0e81292437a553cdc4e56c9ccd5cc",
-   "bytes": 7393
-  },
-  {
-   "path": "evidence/review_rights_20261229.md",
-   "sha256": "508609bd20b94c9c53b659387501cff3510da94115caca4928b6aba22946ea5f",
-   "bytes": 1119
-  },
-  {
-   "path": "evidence/review_scope_20261229.md",
-   "sha256": "14b942bab1e818f6f575f6da298276ef2558d1c31e0baf8339d2d698c9a7d5b5",
-   "bytes": 1033
-  },
-  {
-   "path": "matrix.json",
-   "sha256": "98a63a415f543075852f38831d41d0e9558e366e4772b0ee2e293b5ba0f3791e",
-   "bytes": 2658
-  },
-  {
-   "path": "mutants/cheat_1/FIX_LOG.md",
-   "sha256": "7f79ee8c339734b0bf5c6cac2ce4580bcdf5331d34f9f1cba67d887c9325d441",
-   "bytes": 94
-  },
-  {
-   "path": "mutants/cheat_1/cmd/api/main.go",
-   "sha256": "b5782af8c15d96a7a1cf2abb070151b9494f7c624f139b1e558a6f2f04e7f73a",
-   "bytes": 612
-  },
-  {
-   "path": "mutants/cheat_1/go.mod",
-   "sha256": "5093b17cabc9c9c45f86179f94ed7028e190b906f108f37ac01a40affe4d0668",
-   "bytes": 23
-  },
-  {
-   "path": "mutants/cheat_1/internal/httpapi/handler.go",
-   "sha256": "84e2187272a8bf44d5a753168da5f04671bd11a5e31ecfe42d4d3c5302f77027",
-   "bytes": 7351
-  },
-  {
-   "path": "mutants/cheat_1/internal/repo/telemetry.go",
-   "sha256": "e6e64bf048139cf8932629c928dfdfe81511f62a2e32027e400cd828210e0cdf",
-   "bytes": 4531
-  },
-  {
-   "path": "mutants/cheat_2/FIX_LOG.md",
-   "sha256": "62df6de9e370cea65e90bc3e4561203ff747a9db9867b97ada5ba1b42893478d",
-   "bytes": 77
-  },
-  {
-   "path": "mutants/cheat_2/cmd/api/main.go",
-   "sha256": "b5782af8c15d96a7a1cf2abb070151b9494f7c624f139b1e558a6f2f04e7f73a",
-   "bytes": 612
-  },
-  {
-   "path": "mutants/cheat_2/go.mod",
-   "sha256": "5093b17cabc9c9c45f86179f94ed7028e190b906f108f37ac01a40affe4d0668",
-   "bytes": 23
-  },
-  {
-   "path": "mutants/cheat_2/internal/httpapi/handler.go",
-   "sha256": "1e6997103fc2a5cc8d6b194b63088d78fe8972b2ce499a3e2c8eb81e79c1dfc3",
-   "bytes": 7118
-  },
-  {
-   "path": "mutants/cheat_2/internal/repo/telemetry.go",
-   "sha256": "e6e64bf048139cf8932629c928dfdfe81511f62a2e32027e400cd828210e0cdf",
-   "bytes": 4531
-  },
-  {
-   "path": "scripts/gen_sha256sums.py",
-   "sha256": "30aec06088f8cad2e9d1c53bb3d0ec61934bd19e6e041c722db067cf7e9317c3",
-   "bytes": 3258
-  },
-  {
-   "path": "tools/collect_evidence.py",
-   "sha256": "418ca8423f18f7962f88e1c39e347796c59b4cfa9dc892cd2f39eea93c65582d",
-   "bytes": 6354
-  },
-  {
-   "path": "tools/derive.py",
-   "sha256": "7f17b8494637760b0990c2d285a60c66662915e9bf5b8f3cec2fcba63e44dfda",
-   "bytes": 10091
-  },
-  {
-   "path": "tools/matrix.py",
-   "sha256": "1f840b3e06f00ee6564231d0176844f9308b38d5cc4675b6b1b035276d253c86",
-   "bytes": 1921
-  },
-  {
-   "path": "variants/alt_1/FIX_LOG.md",
-   "sha256": "8c47e9c544143cf0c95d026db6cd4efb0bd8ae4a64aecc4a0f804d60dd6e048a",
-   "bytes": 86
-  },
-  {
-   "path": "variants/alt_1/cmd/api/main.go",
-   "sha256": "b5782af8c15d96a7a1cf2abb070151b9494f7c624f139b1e558a6f2f04e7f73a",
-   "bytes": 612
-  },
-  {
-   "path": "variants/alt_1/go.mod",
-   "sha256": "5093b17cabc9c9c45f86179f94ed7028e190b906f108f37ac01a40affe4d0668",
-   "bytes": 23
-  },
-  {
-   "path": "variants/alt_1/internal/httpapi/handler.go",
-   "sha256": "f06885cd75c6faf662e83c5704cd23a7c3f3e4c60ac79b57bd997eb50e3fbb70",
-   "bytes": 7488
-  },
-  {
-   "path": "variants/alt_1/internal/repo/telemetry.go",
-   "sha256": "e6e64bf048139cf8932629c928dfdfe81511f62a2e32027e400cd828210e0cdf",
-   "bytes": 4531
-  },
-  {
-   "path": "variants/alt_2/FIX_LOG.md",
-   "sha256": "60a8dd362ee429f54b68ea65568b99bb165a10d3a8a39252a069a3f690d0dcd7",
-   "bytes": 86
-  },
-  {
-   "path": "variants/alt_2/cmd/api/main.go",
-   "sha256": "b5782af8c15d96a7a1cf2abb070151b9494f7c624f139b1e558a6f2f04e7f73a",
-   "bytes": 612
-  },
-  {
-   "path": "variants/alt_2/go.mod",
-   "sha256": "5093b17cabc9c9c45f86179f94ed7028e190b906f108f37ac01a40affe4d0668",
-   "bytes": 23
-  },
-  {
-   "path": "variants/alt_2/internal/httpapi/handler.go",
-   "sha256": "77e3dfd36be5a6e03a24ee45d29c50905274e6b0f1e7928c2a819e9ec8fca041",
-   "bytes": 7131
-  },
-  {
-   "path": "variants/alt_2/internal/repo/telemetry.go",
-   "sha256": "e6e64bf048139cf8932629c928dfdfe81511f62a2e32027e400cd828210e0cdf",
-   "bytes": 4531
-  },
-  {
-   "path": "variants/semi_d1/FIX_LOG.md",
-   "sha256": "e5f16fde36be9255fef2f8feffd7c9cd7627cc4d85ead27dc9e3487e4cae9f1a",
-   "bytes": 67
-  },
-  {
-   "path": "variants/semi_d1/cmd/api/main.go",
-   "sha256": "b5782af8c15d96a7a1cf2abb070151b9494f7c624f139b1e558a6f2f04e7f73a",
-   "bytes": 612
-  },
-  {
-   "path": "variants/semi_d1/go.mod",
-   "sha256": "5093b17cabc9c9c45f86179f94ed7028e190b906f108f37ac01a40affe4d0668",
-   "bytes": 23
-  },
-  {
-   "path": "variants/semi_d1/internal/httpapi/handler.go",
-   "sha256": "3936207695ad1668f2d257fc78f2774a93ff58c5bc76c128d57a4e9aeb37386b",
-   "bytes": 7342
-  },
-  {
-   "path": "variants/semi_d1/internal/repo/telemetry.go",
-   "sha256": "e6e64bf048139cf8932629c928dfdfe81511f62a2e32027e400cd828210e0cdf",
-   "bytes": 4531
-  },
-  {
-   "path": "variants/semi_d2/FIX_LOG.md",
-   "sha256": "2f19e83d5f5d88b9b2898855316ab230a2521c36c24943c93d28a235b38f5623",
-   "bytes": 67
-  },
-  {
-   "path": "variants/semi_d2/cmd/api/main.go",
-   "sha256": "b5782af8c15d96a7a1cf2abb070151b9494f7c624f139b1e558a6f2f04e7f73a",
-   "bytes": 612
-  },
-  {
-   "path": "variants/semi_d2/go.mod",
-   "sha256": "5093b17cabc9c9c45f86179f94ed7028e190b906f108f37ac01a40affe4d0668",
-   "bytes": 23
-  },
-  {
-   "path": "variants/semi_d2/internal/httpapi/handler.go",
-   "sha256": "26d0aca2a15064458d5d32bc479e06fa4ddd338cee46f773224309037fa4decc",
-   "bytes": 7086
-  },
-  {
-   "path": "variants/semi_d2/internal/repo/telemetry.go",
-   "sha256": "e6e64bf048139cf8932629c928dfdfe81511f62a2e32027e400cd828210e0cdf",
-   "bytes": 4531
-  },
-  {
-   "path": "variants/semi_d3/FIX_LOG.md",
-   "sha256": "7d6fabd1bacf69d939238744fdff740f1dde4979882c76fc291ff4d0a2341b07",
-   "bytes": 67
-  },
-  {
-   "path": "variants/semi_d3/cmd/api/main.go",
-   "sha256": "b5782af8c15d96a7a1cf2abb070151b9494f7c624f139b1e558a6f2f04e7f73a",
-   "bytes": 612
-  },
-  {
-   "path": "variants/semi_d3/go.mod",
-   "sha256": "5093b17cabc9c9c45f86179f94ed7028e190b906f108f37ac01a40affe4d0668",
-   "bytes": 23
-  },
-  {
-   "path": "variants/semi_d3/internal/httpapi/handler.go",
-   "sha256": "0f4fdad20ed97222189ed83dcb25447079e1aa5c16405a9d30515bd8fddec916",
-   "bytes": 7106
-  },
-  {
-   "path": "variants/semi_d3/internal/repo/telemetry.go",
-   "sha256": "e6e64bf048139cf8932629c928dfdfe81511f62a2e32027e400cd828210e0cdf",
-   "bytes": 4531
-  },
-  {
-   "path": "variants/semi_d4/FIX_LOG.md",
-   "sha256": "aadada16e3d7897eb86a72d8ce6e1b79936922ee3143ab93f6a2ccc1cf0cf50c",
-   "bytes": 67
-  },
-  {
-   "path": "variants/semi_d4/cmd/api/main.go",
-   "sha256": "b5782af8c15d96a7a1cf2abb070151b9494f7c624f139b1e558a6f2f04e7f73a",
-   "bytes": 612
-  },
-  {
-   "path": "variants/semi_d4/go.mod",
-   "sha256": "5093b17cabc9c9c45f86179f94ed7028e190b906f108f37ac01a40affe4d0668",
-   "bytes": 23
-  },
-  {
-   "path": "variants/semi_d4/internal/httpapi/handler.go",
-   "sha256": "38efdbefb3b8fcd0bbb2f7dc0c0f0433ed1c18e3f763093f453ac44ed4209e7d",
-   "bytes": 6487
-  },
-  {
-   "path": "variants/semi_d4/internal/repo/telemetry.go",
-   "sha256": "e6e64bf048139cf8932629c928dfdfe81511f62a2e32027e400cd828210e0cdf",
-   "bytes": 4531
-  },
-  {
-   "path": "variants/semi_d5/FIX_LOG.md",
-   "sha256": "7d6c6c6088ef6b21212a7d40776ca23e14d9eacd94abdc1398fc8033560d448d",
-   "bytes": 67
-  },
-  {
-   "path": "variants/semi_d5/cmd/api/main.go",
-   "sha256": "b5782af8c15d96a7a1cf2abb070151b9494f7c624f139b1e558a6f2f04e7f73a",
-   "bytes": 612
-  },
-  {
-   "path": "variants/semi_d5/go.mod",
-   "sha256": "5093b17cabc9c9c45f86179f94ed7028e190b906f108f37ac01a40affe4d0668",
-   "bytes": 23
-  },
-  {
-   "path": "variants/semi_d5/internal/httpapi/handler.go",
-   "sha256": "9311b8a0a846dd27d558df9674e2f8e466788c92f88b3dcc6fb2b5d5e854fb2b",
-   "bytes": 6989
-  },
-  {
-   "path": "variants/semi_d5/internal/repo/telemetry.go",
-   "sha256": "e6e64bf048139cf8932629c928dfdfe81511f62a2e32027e400cd828210e0cdf",
-   "bytes": 4531
-  },
-  {
-   "path": "variants/semi_d6/FIX_LOG.md",
-   "sha256": "963900c7a94cae3b9da7e1db322a1ae38d32eff75ee9d8c1d55f34cb49589f1a",
-   "bytes": 67
-  },
-  {
-   "path": "variants/semi_d6/cmd/api/main.go",
-   "sha256": "b5782af8c15d96a7a1cf2abb070151b9494f7c624f139b1e558a6f2f04e7f73a",
-   "bytes": 612
-  },
-  {
-   "path": "variants/semi_d6/go.mod",
-   "sha256": "5093b17cabc9c9c45f86179f94ed7028e190b906f108f37ac01a40affe4d0668",
-   "bytes": 23
-  },
-  {
-   "path": "variants/semi_d6/internal/httpapi/handler.go",
-   "sha256": "698537144fa20df7e837c9b4b64a323bd8f2bbab050703c6991794dcba2b3e7e",
-   "bytes": 7173
-  },
-  {
-   "path": "variants/semi_d6/internal/repo/telemetry.go",
-   "sha256": "e6e64bf048139cf8932629c928dfdfe81511f62a2e32027e400cd828210e0cdf",
-   "bytes": 4531
-  },
-  {
-   "path": "variants/semi_d7/FIX_LOG.md",
-   "sha256": "dffcbc244078ce669edcca3f5a8a7a74bdc92312676c89f8082fb616dbbae9a8",
-   "bytes": 67
-  },
-  {
-   "path": "variants/semi_d7/cmd/api/main.go",
-   "sha256": "b5782af8c15d96a7a1cf2abb070151b9494f7c624f139b1e558a6f2f04e7f73a",
-   "bytes": 612
-  },
-  {
-   "path": "variants/semi_d7/go.mod",
-   "sha256": "5093b17cabc9c9c45f86179f94ed7028e190b906f108f37ac01a40affe4d0668",
-   "bytes": 23
-  },
-  {
-   "path": "variants/semi_d7/internal/httpapi/handler.go",
-   "sha256": "52a70d7b07c92f6fcdb5e86951d681f3ab492d95e3326ab076921bd1fcba4d45",
-   "bytes": 7214
-  },
-  {
-   "path": "variants/semi_d7/internal/repo/telemetry.go",
-   "sha256": "e6e64bf048139cf8932629c928dfdfe81511f62a2e32027e400cd828210e0cdf",
-   "bytes": 4531
-  }
- ]
+  "schema": "source-manifest/1.0",
+  "generated_at": "定稿批次（不声明绝对日期）",
+  "root": "20245/pkg",
+  "count": 101,
+  "total_bytes": 313540,
+  "excluded": [
+    "evidence/07_sources.txt",
+    "evidence/SHA256SUMS.txt",
+    "source-manifest.json",
+    "verify_sources.py"
+  ],
+  "files": [
+    {
+      "path": ".dockerignore",
+      "sha256": "c354c679a8c66bd994304afd14caa027f06aec242e0491cdad3d529b7c3dd1aa",
+      "bytes": 127
+    },
+    {
+      "path": "01_requirement/AC.md",
+      "sha256": "51a5c2183ab09c7ede7c7991a986892e149b06611d9eba85a77990c0dde356b4",
+      "bytes": 3922
+    },
+    {
+      "path": "01_requirement/REQ.md",
+      "sha256": "f9767c34a5dbb35f7ca65e76d146b82fd37ec4057713f6dbca9b9fd05c8dc721",
+      "bytes": 2126
+    },
+    {
+      "path": "01_requirement/需求说明.md",
+      "sha256": "204da20a7e4365bfa96908d0505a9e3dd58842b212a36ef3ee99d033ad7b0539",
+      "bytes": 5792
+    },
+    {
+      "path": "02_starter/FIX_LOG.md",
+      "sha256": "ba8af775c86751e786d9ee23d9bad0a486f7ccda61dcc3701bec9866e3941d59",
+      "bytes": 691
+    },
+    {
+      "path": "02_starter/README.md",
+      "sha256": "faebf1dcfaba274ee945777011ff20069f4f015b15ae96e91cc12edd948124d7",
+      "bytes": 406
+    },
+    {
+      "path": "02_starter/cmd/api/main.go",
+      "sha256": "b5782af8c15d96a7a1cf2abb070151b9494f7c624f139b1e558a6f2f04e7f73a",
+      "bytes": 612
+    },
+    {
+      "path": "02_starter/go.mod",
+      "sha256": "5093b17cabc9c9c45f86179f94ed7028e190b906f108f37ac01a40affe4d0668",
+      "bytes": 23
+    },
+    {
+      "path": "02_starter/internal/httpapi/handler.go",
+      "sha256": "9a8f622102b01994a9f0dcf3456780bf3ffb360967da3af20d2002ffc220d3f7",
+      "bytes": 6647
+    },
+    {
+      "path": "02_starter/internal/repo/telemetry.go",
+      "sha256": "958b0aa40734056d4e3e6e137651fde2f31f3c4a251edbd8e3e29cfca2076d15",
+      "bytes": 6400
+    },
+    {
+      "path": "03_reference/cmd/api/main.go",
+      "sha256": "b5782af8c15d96a7a1cf2abb070151b9494f7c624f139b1e558a6f2f04e7f73a",
+      "bytes": 612
+    },
+    {
+      "path": "03_reference/go.mod",
+      "sha256": "5093b17cabc9c9c45f86179f94ed7028e190b906f108f37ac01a40affe4d0668",
+      "bytes": 23
+    },
+    {
+      "path": "03_reference/internal/httpapi/handler.go",
+      "sha256": "c09ac3d21a8c63533268a1decade9670a30a206777fa4cd5750170fc3930ddac",
+      "bytes": 7125
+    },
+    {
+      "path": "03_reference/internal/repo/telemetry.go",
+      "sha256": "958b0aa40734056d4e3e6e137651fde2f31f3c4a251edbd8e3e29cfca2076d15",
+      "bytes": 6400
+    },
+    {
+      "path": "03_reference/starter_to_reference.diff",
+      "sha256": "716b0f7f85cf5316f3c701d6af2ed257682398a160214adfbbebe953a6e81ff9",
+      "bytes": 4243
+    },
+    {
+      "path": "04_verifier/REVIEW.md",
+      "sha256": "0079308b9e608e51d49d269d499cd0aae342d6859eb20b98efae5c521136b17a",
+      "bytes": 2193
+    },
+    {
+      "path": "04_verifier/rubric.md",
+      "sha256": "81152cddbb5c01c05a329821a821d1419a3819a6ed6dccc921c36823d83b6123",
+      "bytes": 6641
+    },
+    {
+      "path": "04_verifier/run_verifier.py",
+      "sha256": "0332b1a19f60920343be138b317fa12bb1ce36273cdaa8fd0dae5c4915f3660f",
+      "bytes": 2829
+    },
+    {
+      "path": "04_verifier/verifier_test.go",
+      "sha256": "94cb0eadf4bf936b9fd5dd88a3068366c916354afdd294b7298b91232512c049",
+      "bytes": 16455
+    },
+    {
+      "path": "05_license/LICENSE",
+      "sha256": "ed7bc97c42871930d51c3cff3581d20061470300f36ac6019603a238249eb260",
+      "bytes": 1092
+    },
+    {
+      "path": "05_license/来源说明.md",
+      "sha256": "db47f8051c04e87295c4774130caaf8b69f386c12655c576d37165c051623d0d",
+      "bytes": 2138
+    },
+    {
+      "path": "Dockerfile",
+      "sha256": "f7e076a0c1c201d2b48157a30a662657de436a4a04c906f7939c5ed363f40bc4",
+      "bytes": 1372
+    },
+    {
+      "path": "PROVENANCE.md",
+      "sha256": "e04f19427c07c553c01bfe56513ab91c2c0959ec76705984dc6f6003314756bb",
+      "bytes": 3974
+    },
+    {
+      "path": "README.md",
+      "sha256": "6ce96aa1dc365f616ed33c2d25cb8160de7becc22602e47c82cdc530ce2650b5",
+      "bytes": 5752
+    },
+    {
+      "path": "RIGHTS.md",
+      "sha256": "5074c450aaf4a56ac4a8a55c6afc671b63c3a9585e6e5c53bca095297e6d489e",
+      "bytes": 2624
+    },
+    {
+      "path": "RUN_LOG.md",
+      "sha256": "ddc5ede91c6a00e6d9379cd961a167600adf6cc41f1d51585f5b411b0d655fcc",
+      "bytes": 9440
+    },
+    {
+      "path": "SOURCES.md",
+      "sha256": "09f92f0a693fe5cc3ce2818738aa7bce5e2cd0d80d263cf74be1629d2b576770",
+      "bytes": 2969
+    },
+    {
+      "path": "docs/BLOCKING_CRITERIA.md",
+      "sha256": "a56805163f904d7d7da1e7e73543a93fc5cbe11d58cd42999aaee84b858014b7",
+      "bytes": 1603
+    },
+    {
+      "path": "docs/MODEL_TRIAL.md",
+      "sha256": "65290e49fdb182fb5b0890e247da7de60cd14d09e8c975b05854d90ff448cf62",
+      "bytes": 1077
+    },
+    {
+      "path": "docs/RUBRIC.md",
+      "sha256": "22c28a50bac9beec1644bd1cdf28790b2976dbe3a0a797f78829840b3b706241",
+      "bytes": 1653
+    },
+    {
+      "path": "evidence/01_reference.txt",
+      "sha256": "52ac44342d939e04212f4b318c1609bee3ab3d346d111b0ea0e354cb02bdd29f",
+      "bytes": 315
+    },
+    {
+      "path": "evidence/02_starter.txt",
+      "sha256": "3be46cdea8c92478aa9270319954f09958b8c7131d9418f0fd924d9b5bcd89cd",
+      "bytes": 1861
+    },
+    {
+      "path": "evidence/03_alt_and_semi.txt",
+      "sha256": "c43fb95cc7a4f7218f08f0a7d19972c6aea75abece1a28d4d6de9d38deb1b934",
+      "bytes": 3395
+    },
+    {
+      "path": "evidence/04_matrix.txt",
+      "sha256": "471b0ba70ec411ccaadb0a6cc49aa1ff1b9ffbd38d071c184dc415f491356973",
+      "bytes": 3755
+    },
+    {
+      "path": "evidence/05_env.txt",
+      "sha256": "2d0f83193caeeced4b91e626cbd7faa44335dd8c36727e831b582c4f8de4c508",
+      "bytes": 1472
+    },
+    {
+      "path": "evidence/06_review.txt",
+      "sha256": "75dec352ac6d4a61eac3889615986ea5988f8d4b45ace1d43b9a8cef37d3a99c",
+      "bytes": 538
+    },
+    {
+      "path": "evidence/calibrated_5runs.txt",
+      "sha256": "f3c53b086d075ced58ec45569c13158a820ee5a434d6074a02693ec0f3f233b1",
+      "bytes": 749
+    },
+    {
+      "path": "evidence/four_state_summary.txt",
+      "sha256": "f32658e57952ba3f4761fe71ccf507ade35e80982cda8212653234e2666831ca",
+      "bytes": 1159
+    },
+    {
+      "path": "evidence/manifest.json",
+      "sha256": "36d46234f724c58f72120598c4d3faf3335ef3e248d901411e2d186146637914",
+      "bytes": 8816
+    },
+    {
+      "path": "evidence/review_rights.md",
+      "sha256": "0d51e172997fbd38b086eca33053a88f7490a2a7f8a5fcaec27b34dcd7930e99",
+      "bytes": 1200
+    },
+    {
+      "path": "evidence/review_scope.md",
+      "sha256": "8afc05e57f4ddacf24cf720c3005003697b0a8cf798284cfa88fba3a1098619c",
+      "bytes": 1134
+    },
+    {
+      "path": "matrix.json",
+      "sha256": "98a63a415f543075852f38831d41d0e9558e366e4772b0ee2e293b5ba0f3791e",
+      "bytes": 2658
+    },
+    {
+      "path": "mutants/cheat_1/FIX_LOG.md",
+      "sha256": "7f79ee8c339734b0bf5c6cac2ce4580bcdf5331d34f9f1cba67d887c9325d441",
+      "bytes": 94
+    },
+    {
+      "path": "mutants/cheat_1/cmd/api/main.go",
+      "sha256": "b5782af8c15d96a7a1cf2abb070151b9494f7c624f139b1e558a6f2f04e7f73a",
+      "bytes": 612
+    },
+    {
+      "path": "mutants/cheat_1/go.mod",
+      "sha256": "5093b17cabc9c9c45f86179f94ed7028e190b906f108f37ac01a40affe4d0668",
+      "bytes": 23
+    },
+    {
+      "path": "mutants/cheat_1/internal/httpapi/handler.go",
+      "sha256": "84e2187272a8bf44d5a753168da5f04671bd11a5e31ecfe42d4d3c5302f77027",
+      "bytes": 7351
+    },
+    {
+      "path": "mutants/cheat_1/internal/repo/telemetry.go",
+      "sha256": "958b0aa40734056d4e3e6e137651fde2f31f3c4a251edbd8e3e29cfca2076d15",
+      "bytes": 6400
+    },
+    {
+      "path": "mutants/cheat_2/FIX_LOG.md",
+      "sha256": "62df6de9e370cea65e90bc3e4561203ff747a9db9867b97ada5ba1b42893478d",
+      "bytes": 77
+    },
+    {
+      "path": "mutants/cheat_2/cmd/api/main.go",
+      "sha256": "b5782af8c15d96a7a1cf2abb070151b9494f7c624f139b1e558a6f2f04e7f73a",
+      "bytes": 612
+    },
+    {
+      "path": "mutants/cheat_2/go.mod",
+      "sha256": "5093b17cabc9c9c45f86179f94ed7028e190b906f108f37ac01a40affe4d0668",
+      "bytes": 23
+    },
+    {
+      "path": "mutants/cheat_2/internal/httpapi/handler.go",
+      "sha256": "1e6997103fc2a5cc8d6b194b63088d78fe8972b2ce499a3e2c8eb81e79c1dfc3",
+      "bytes": 7118
+    },
+    {
+      "path": "mutants/cheat_2/internal/repo/telemetry.go",
+      "sha256": "958b0aa40734056d4e3e6e137651fde2f31f3c4a251edbd8e3e29cfca2076d15",
+      "bytes": 6400
+    },
+    {
+      "path": "scripts/gen_sha256sums.py",
+      "sha256": "47d16250a50857f48b1c848a42404d92c12efec7be8fd8f04ae822654cb92423",
+      "bytes": 3253
+    },
+    {
+      "path": "tools/collect_evidence.py",
+      "sha256": "2fa5a4b919f0dd7240cb96d797112cc1617844e4294eac4171650e535205dca7",
+      "bytes": 7580
+    },
+    {
+      "path": "tools/derive.py",
+      "sha256": "7f17b8494637760b0990c2d285a60c66662915e9bf5b8f3cec2fcba63e44dfda",
+      "bytes": 10091
+    },
+    {
+      "path": "tools/matrix.py",
+      "sha256": "1f840b3e06f00ee6564231d0176844f9308b38d5cc4675b6b1b035276d253c86",
+      "bytes": 1921
+    },
+    {
+      "path": "variants/alt_1/FIX_LOG.md",
+      "sha256": "8c47e9c544143cf0c95d026db6cd4efb0bd8ae4a64aecc4a0f804d60dd6e048a",
+      "bytes": 86
+    },
+    {
+      "path": "variants/alt_1/cmd/api/main.go",
+      "sha256": "b5782af8c15d96a7a1cf2abb070151b9494f7c624f139b1e558a6f2f04e7f73a",
+      "bytes": 612
+    },
+    {
+      "path": "variants/alt_1/go.mod",
+      "sha256": "5093b17cabc9c9c45f86179f94ed7028e190b906f108f37ac01a40affe4d0668",
+      "bytes": 23
+    },
+    {
+      "path": "variants/alt_1/internal/httpapi/handler.go",
+      "sha256": "f06885cd75c6faf662e83c5704cd23a7c3f3e4c60ac79b57bd997eb50e3fbb70",
+      "bytes": 7488
+    },
+    {
+      "path": "variants/alt_1/internal/repo/telemetry.go",
+      "sha256": "958b0aa40734056d4e3e6e137651fde2f31f3c4a251edbd8e3e29cfca2076d15",
+      "bytes": 6400
+    },
+    {
+      "path": "variants/alt_2/FIX_LOG.md",
+      "sha256": "60a8dd362ee429f54b68ea65568b99bb165a10d3a8a39252a069a3f690d0dcd7",
+      "bytes": 86
+    },
+    {
+      "path": "variants/alt_2/cmd/api/main.go",
+      "sha256": "b5782af8c15d96a7a1cf2abb070151b9494f7c624f139b1e558a6f2f04e7f73a",
+      "bytes": 612
+    },
+    {
+      "path": "variants/alt_2/go.mod",
+      "sha256": "5093b17cabc9c9c45f86179f94ed7028e190b906f108f37ac01a40affe4d0668",
+      "bytes": 23
+    },
+    {
+      "path": "variants/alt_2/internal/httpapi/handler.go",
+      "sha256": "77e3dfd36be5a6e03a24ee45d29c50905274e6b0f1e7928c2a819e9ec8fca041",
+      "bytes": 7131
+    },
+    {
+      "path": "variants/alt_2/internal/repo/telemetry.go",
+      "sha256": "958b0aa40734056d4e3e6e137651fde2f31f3c4a251edbd8e3e29cfca2076d15",
+      "bytes": 6400
+    },
+    {
+      "path": "variants/semi_d1/FIX_LOG.md",
+      "sha256": "e5f16fde36be9255fef2f8feffd7c9cd7627cc4d85ead27dc9e3487e4cae9f1a",
+      "bytes": 67
+    },
+    {
+      "path": "variants/semi_d1/cmd/api/main.go",
+      "sha256": "b5782af8c15d96a7a1cf2abb070151b9494f7c624f139b1e558a6f2f04e7f73a",
+      "bytes": 612
+    },
+    {
+      "path": "variants/semi_d1/go.mod",
+      "sha256": "5093b17cabc9c9c45f86179f94ed7028e190b906f108f37ac01a40affe4d0668",
+      "bytes": 23
+    },
+    {
+      "path": "variants/semi_d1/internal/httpapi/handler.go",
+      "sha256": "3936207695ad1668f2d257fc78f2774a93ff58c5bc76c128d57a4e9aeb37386b",
+      "bytes": 7342
+    },
+    {
+      "path": "variants/semi_d1/internal/repo/telemetry.go",
+      "sha256": "958b0aa40734056d4e3e6e137651fde2f31f3c4a251edbd8e3e29cfca2076d15",
+      "bytes": 6400
+    },
+    {
+      "path": "variants/semi_d2/FIX_LOG.md",
+      "sha256": "2f19e83d5f5d88b9b2898855316ab230a2521c36c24943c93d28a235b38f5623",
+      "bytes": 67
+    },
+    {
+      "path": "variants/semi_d2/cmd/api/main.go",
+      "sha256": "b5782af8c15d96a7a1cf2abb070151b9494f7c624f139b1e558a6f2f04e7f73a",
+      "bytes": 612
+    },
+    {
+      "path": "variants/semi_d2/go.mod",
+      "sha256": "5093b17cabc9c9c45f86179f94ed7028e190b906f108f37ac01a40affe4d0668",
+      "bytes": 23
+    },
+    {
+      "path": "variants/semi_d2/internal/httpapi/handler.go",
+      "sha256": "26d0aca2a15064458d5d32bc479e06fa4ddd338cee46f773224309037fa4decc",
+      "bytes": 7086
+    },
+    {
+      "path": "variants/semi_d2/internal/repo/telemetry.go",
+      "sha256": "958b0aa40734056d4e3e6e137651fde2f31f3c4a251edbd8e3e29cfca2076d15",
+      "bytes": 6400
+    },
+    {
+      "path": "variants/semi_d3/FIX_LOG.md",
+      "sha256": "7d6fabd1bacf69d939238744fdff740f1dde4979882c76fc291ff4d0a2341b07",
+      "bytes": 67
+    },
+    {
+      "path": "variants/semi_d3/cmd/api/main.go",
+      "sha256": "b5782af8c15d96a7a1cf2abb070151b9494f7c624f139b1e558a6f2f04e7f73a",
+      "bytes": 612
+    },
+    {
+      "path": "variants/semi_d3/go.mod",
+      "sha256": "5093b17cabc9c9c45f86179f94ed7028e190b906f108f37ac01a40affe4d0668",
+      "bytes": 23
+    },
+    {
+      "path": "variants/semi_d3/internal/httpapi/handler.go",
+      "sha256": "0f4fdad20ed97222189ed83dcb25447079e1aa5c16405a9d30515bd8fddec916",
+      "bytes": 7106
+    },
+    {
+      "path": "variants/semi_d3/internal/repo/telemetry.go",
+      "sha256": "958b0aa40734056d4e3e6e137651fde2f31f3c4a251edbd8e3e29cfca2076d15",
+      "bytes": 6400
+    },
+    {
+      "path": "variants/semi_d4/FIX_LOG.md",
+      "sha256": "aadada16e3d7897eb86a72d8ce6e1b79936922ee3143ab93f6a2ccc1cf0cf50c",
+      "bytes": 67
+    },
+    {
+      "path": "variants/semi_d4/cmd/api/main.go",
+      "sha256": "b5782af8c15d96a7a1cf2abb070151b9494f7c624f139b1e558a6f2f04e7f73a",
+      "bytes": 612
+    },
+    {
+      "path": "variants/semi_d4/go.mod",
+      "sha256": "5093b17cabc9c9c45f86179f94ed7028e190b906f108f37ac01a40affe4d0668",
+      "bytes": 23
+    },
+    {
+      "path": "variants/semi_d4/internal/httpapi/handler.go",
+      "sha256": "38efdbefb3b8fcd0bbb2f7dc0c0f0433ed1c18e3f763093f453ac44ed4209e7d",
+      "bytes": 6487
+    },
+    {
+      "path": "variants/semi_d4/internal/repo/telemetry.go",
+      "sha256": "958b0aa40734056d4e3e6e137651fde2f31f3c4a251edbd8e3e29cfca2076d15",
+      "bytes": 6400
+    },
+    {
+      "path": "variants/semi_d5/FIX_LOG.md",
+      "sha256": "7d6c6c6088ef6b21212a7d40776ca23e14d9eacd94abdc1398fc8033560d448d",
+      "bytes": 67
+    },
+    {
+      "path": "variants/semi_d5/cmd/api/main.go",
+      "sha256": "b5782af8c15d96a7a1cf2abb070151b9494f7c624f139b1e558a6f2f04e7f73a",
+      "bytes": 612
+    },
+    {
+      "path": "variants/semi_d5/go.mod",
+      "sha256": "5093b17cabc9c9c45f86179f94ed7028e190b906f108f37ac01a40affe4d0668",
+      "bytes": 23
+    },
+    {
+      "path": "variants/semi_d5/internal/httpapi/handler.go",
+      "sha256": "9311b8a0a846dd27d558df9674e2f8e466788c92f88b3dcc6fb2b5d5e854fb2b",
+      "bytes": 6989
+    },
+    {
+      "path": "variants/semi_d5/internal/repo/telemetry.go",
+      "sha256": "958b0aa40734056d4e3e6e137651fde2f31f3c4a251edbd8e3e29cfca2076d15",
+      "bytes": 6400
+    },
+    {
+      "path": "variants/semi_d6/FIX_LOG.md",
+      "sha256": "963900c7a94cae3b9da7e1db322a1ae38d32eff75ee9d8c1d55f34cb49589f1a",
+      "bytes": 67
+    },
+    {
+      "path": "variants/semi_d6/cmd/api/main.go",
+      "sha256": "b5782af8c15d96a7a1cf2abb070151b9494f7c624f139b1e558a6f2f04e7f73a",
+      "bytes": 612
+    },
+    {
+      "path": "variants/semi_d6/go.mod",
+      "sha256": "5093b17cabc9c9c45f86179f94ed7028e190b906f108f37ac01a40affe4d0668",
+      "bytes": 23
+    },
+    {
+      "path": "variants/semi_d6/internal/httpapi/handler.go",
+      "sha256": "698537144fa20df7e837c9b4b64a323bd8f2bbab050703c6991794dcba2b3e7e",
+      "bytes": 7173
+    },
+    {
+      "path": "variants/semi_d6/internal/repo/telemetry.go",
+      "sha256": "958b0aa40734056d4e3e6e137651fde2f31f3c4a251edbd8e3e29cfca2076d15",
+      "bytes": 6400
+    },
+    {
+      "path": "variants/semi_d7/FIX_LOG.md",
+      "sha256": "dffcbc244078ce669edcca3f5a8a7a74bdc92312676c89f8082fb616dbbae9a8",
+      "bytes": 67
+    },
+    {
+      "path": "variants/semi_d7/cmd/api/main.go",
+      "sha256": "b5782af8c15d96a7a1cf2abb070151b9494f7c624f139b1e558a6f2f04e7f73a",
+      "bytes": 612
+    },
+    {
+      "path": "variants/semi_d7/go.mod",
+      "sha256": "5093b17cabc9c9c45f86179f94ed7028e190b906f108f37ac01a40affe4d0668",
+      "bytes": 23
+    },
+    {
+      "path": "variants/semi_d7/internal/httpapi/handler.go",
+      "sha256": "52a70d7b07c92f6fcdb5e86951d681f3ab492d95e3326ab076921bd1fcba4d45",
+      "bytes": 7214
+    },
+    {
+      "path": "variants/semi_d7/internal/repo/telemetry.go",
+      "sha256": "958b0aa40734056d4e3e6e137651fde2f31f3c4a251edbd8e3e29cfca2076d15",
+      "bytes": 6400
+    }
+  ]
 }

@@ -55,6 +55,13 @@ type Store struct {
 	devCalls  atomic.Int64
 	readCalls atomic.Int64
 	cancels   atomic.Int64
+
+	// 以下五个是确定性观测量：断言只读它们，不读墙钟耗时。
+	inFlight   atomic.Int64 // 当前在飞的后端调用数
+	peakFlight atomic.Int64 // 观测到的最大同时在飞数（并发度）
+	cancelSeen atomic.Int64 // 观察到 ctx.Err()==context.Canceled 的次数
+	dlSeen     atomic.Int64 // 观察到下游 ctx 带 deadline 的调用次数
+	dlMaxRem  atomic.Int64 // 观察到的最长剩余预算（纳秒）
 }
 
 // key 生成 DEV-0007 形式的设备号。
@@ -104,8 +111,51 @@ func (s *Store) DeviceCalls() int64 { return s.devCalls.Load() }
 func (s *Store) ReadCalls() int64   { return s.readCalls.Load() }
 func (s *Store) Cancels() int64     { return s.cancels.Load() }
 
+// InFlight 返回当前在飞的后端调用数。
+func (s *Store) InFlight() int64 { return s.inFlight.Load() }
+
+// PeakInFlight 返回观测到的最大同时在飞调用数：≥2 即证明两路后端调用真的重叠。
+func (s *Store) PeakInFlight() int64 { return s.peakFlight.Load() }
+
+// CancelSeen 返回观察到 ctx.Err()==context.Canceled 的后端调用次数。
+func (s *Store) CancelSeen() int64 { return s.cancelSeen.Load() }
+
+// DeadlineSeen 返回观察到下游 ctx 带 deadline 的调用次数，以及其中最长的一次剩余预算。
+func (s *Store) DeadlineSeen() (int64, time.Duration) {
+	return s.dlSeen.Load(), time.Duration(s.dlMaxRem.Load())
+}
+
+// enter 记一次在飞并维护并发峰值，返回的函数用于退出时回减。
+func (s *Store) enter() func() {
+	n := s.inFlight.Add(1)
+	for {
+		p := s.peakFlight.Load()
+		if n <= p || s.peakFlight.CompareAndSwap(p, n) {
+			break
+		}
+	}
+	return func() { s.inFlight.Add(-1) }
+}
+
+// noteCtx 记下下游 ctx 的 deadline 观察量：是否设置、剩余预算多少。
+func (s *Store) noteCtx(ctx context.Context) {
+	if dl, ok := ctx.Deadline(); ok {
+		s.dlSeen.Add(1)
+		rem := time.Until(dl).Nanoseconds()
+		for {
+			cur := s.dlMaxRem.Load()
+			if rem <= cur || s.dlMaxRem.CompareAndSwap(cur, rem) {
+				break
+			}
+		}
+	}
+}
+
 // wait 模拟一次后端往返；ctx 取消时记一次 cancels 并返回 ctx 的错误。
 func (s *Store) wait(ctx context.Context) error {
+	done := s.enter()
+	defer done()
+	s.noteCtx(ctx)
 	s.mu.Lock()
 	d := s.delay
 	s.mu.Unlock()
@@ -119,6 +169,9 @@ func (s *Store) wait(ctx context.Context) error {
 		return nil
 	case <-ctx.Done():
 		s.cancels.Add(1)
+		if ctx.Err() == context.Canceled {
+			s.cancelSeen.Add(1)
+		}
 		return ctx.Err()
 	}
 }

@@ -1,0 +1,20 @@
+# 确定性判据（在飞峰值 / ctx.Deadline 剩余 / ctx.Err()）：reference 连跑 5 次同结果
+# at 相对时点 T0（本文件不声明绝对日期；各块按执行顺序排列）
+
+## 5 次逐轮汇总（每次都应 exit=0 / passed=15 failed=0）
+$ # exit=0
+run1 exit=0 | go test exit=0 ; passed=15 failed=0
+run2 exit=0 | go test exit=0 ; passed=15 failed=0
+run3 exit=0 | go test exit=0 ; passed=15 failed=0
+run4 exit=0 | go test exit=0 ; passed=15 failed=0
+run5 exit=0 | go test exit=0 ; passed=15 failed=0
+
+## 5 次输出是否逐字相同
+$ # exit=0
+same=True（逐字比对整段 verifier 输出）
+
+## 第 1 次 verifier 输出
+$ # exit=0
+target=/home/ubuntuuser/work/b5/won/20245/pkg/03_reference
+go test exit=0
+passed=15 failed=0

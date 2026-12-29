@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""收集 evidence/*.txt（全部为真实命令输出，带时间戳与 exit code）。
+"""收集 evidence/*.txt（全部为真实命令输出，带 exit code；时间轴记相对时点 T0，不写绝对日期）。
 
 用法：python3 tools/collect_evidence.py
 """
@@ -26,7 +26,8 @@ def write(name, title, blocks):
     p = os.path.join(EV, name)
     with open(p, "w", encoding="utf-8") as fh:
         fh.write("# %s\n" % title)
-        fh.write("# at %s\n" % time.strftime("%Y-%m-%dT%H:%M:%S%z"))
+        # 时间轴用相对时点 T0，不写绝对日期：证据可复现，且不与题面场景的年份冲突
+        fh.write("# at 相对时点 T0（本文件不声明绝对日期；各块按执行顺序排列）\n")
         for head, code, out in blocks:
             fh.write("\n## %s\n" % head)
             fh.write("$ # exit=%s\n" % code)
@@ -92,6 +93,23 @@ def main():
         ("verifier 连跑第 1 次", a_code, a_out),
         ("verifier 连跑第 2 次", b_code, b_out),
         ("两次输出是否逐字相同", 0, "same=%s" % (a_out == b_out)),
+    ])
+
+    # 05b 确定性判据：V05 读 PeakInFlight()≥2、V07 读 DeadlineSeen()、V09 读 CancelSeen()，
+    # 不含任何耗时比较——同一包连跑 5 次要 5/5 同结果（慢机/噪声/负载不翻转红绿）。
+    runs = []
+    for _ in range(5):
+        runs.append(verify(os.path.join(PKG, "03_reference")))
+    same = len({o for _, o in runs}) == 1
+    summ = []
+    for k, (c, o) in enumerate(runs, 1):
+        keep = [l.strip() for l in o.splitlines()
+                if l.startswith("go test exit=") or l.startswith("passed=")]
+        summ.append("run%d exit=%d | %s" % (k, c, " ; ".join(keep)))
+    write("calibrated_5runs.txt", "确定性判据（在飞峰值 / ctx.Deadline 剩余 / ctx.Err()）：reference 连跑 5 次同结果", [
+        ("5 次逐轮汇总（每次都应 exit=0 / passed=15 failed=0）", 0, "\n".join(summ)),
+        ("5 次输出是否逐字相同", 0, "same=%s（逐字比对整段 verifier 输出）" % same),
+        ("第 1 次 verifier 输出", runs[0][0], runs[0][1]),
     ])
 
     # 06 review

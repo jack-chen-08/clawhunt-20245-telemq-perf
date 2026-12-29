@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""gen_sha256sums.py — 交付包全量 SHA256 清单生成 / 校验（v2 定稿 2026-12-29）。
+"""gen_sha256sums.py — 交付包全量 SHA256 清单生成 / 校验（v2 定稿批次）。
 
 用法（在包根执行）：
     mkdir -p evidence

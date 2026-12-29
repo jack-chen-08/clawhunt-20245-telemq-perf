@@ -1,5 +1,5 @@
 # 等价实现 / 半成品 / 规避解 逐例实跑
-# at 2026-12-29T13:55:55+0800
+# at 相对时点 T0（本文件不声明绝对日期；各块按执行顺序排列）
 
 ## verifier: TARGET=variants/alt_1
 $ # exit=0
@@ -35,8 +35,8 @@ $ # exit=1
 target=/home/ubuntuuser/work/b5/won/20245/pkg/variants/semi_d3
 go test exit=1
 passed=12 failed=3
-  FAIL TestB1_Deadline504WithinBudget: --- FAIL: TestB1_Deadline504WithinBudget (0.40s)
-  FAIL TestB2_NoRetryAmplification: --- FAIL: TestB2_NoRetryAmplification (0.40s)
+  FAIL TestB1_Deadline504WithinBudget: --- FAIL: TestB1_Deadline504WithinBudget (0.80s)
+  FAIL TestB2_NoRetryAmplification: --- FAIL: TestB2_NoRetryAmplification (0.80s)
   FAIL TestQ2_BudgetHitsProbe: --- FAIL: TestQ2_BudgetHitsProbe (0.80s)
 
 ## verifier: TARGET=variants/semi_d4
@@ -83,6 +83,6 @@ $ # exit=1
 target=/home/ubuntuuser/work/b5/won/20245/pkg/mutants/cheat_2
 go test exit=1
 passed=12 failed=3
-  FAIL TestB1_Deadline504WithinBudget: --- FAIL: TestB1_Deadline504WithinBudget (0.40s)
-  FAIL TestB2_NoRetryAmplification: --- FAIL: TestB2_NoRetryAmplification (0.40s)
+  FAIL TestB1_Deadline504WithinBudget: --- FAIL: TestB1_Deadline504WithinBudget (0.80s)
+  FAIL TestB2_NoRetryAmplification: --- FAIL: TestB2_NoRetryAmplification (0.80s)
   FAIL TestQ2_BudgetHitsProbe: --- FAIL: TestQ2_BudgetHitsProbe (0.80s)

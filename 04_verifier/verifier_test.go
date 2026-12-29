@@ -261,34 +261,59 @@ func TestN3_ConcurrentNoCrossTalk(t *testing.T) {
 // P 组：并行与不泄漏
 // ---------------------------------------------------------------------------
 
+// pollUntil 是本题唯一允许的等待手段：以 50ms 间隔轮询 cond，最多等 5s。
+// 它只用来等状态收敛（goroutine 收尾），判定看 cond 的真值，不比墙钟阈值。
+func pollUntil(cond func() bool, max time.Duration) bool {
+	limit := time.Now().Add(max)
+	for {
+		if cond() {
+			return true
+		}
+		if time.Now().After(limit) {
+			return false
+		}
+		time.Sleep(50 * time.Millisecond)
+	}
+}
+
 func TestP1_ParallelDeviceAndReadings(t *testing.T) {
+	// 注入延迟只负责撑出并发窗口，本身不参与判定；
+	// 红绿看 fake backend 自己记的「最大同时在飞请求数」。
 	e := newEnv(40)
 	e.st.SetDelay(140 * time.Millisecond)
-	start := time.Now()
 	rec := e.get(t, "/devices/DEV-0003/latest")
-	el := time.Since(start)
 	if rec.Code != 200 {
 		t.Fatalf("期望: 200；实测: %d", rec.Code)
 	}
-	if el > 240*time.Millisecond {
-		t.Fatalf("期望: 两路并行 ≤240ms；实测: %v", el)
+	if p := e.st.PeakInFlight(); p < 2 {
+		t.Fatalf("期望: Device 与 ReadingsOf 同时在飞（fake backend 观测到的最大并发 ≥2）；实测: %d", p)
 	}
 	if d, r := e.st.DeviceCalls(), e.st.ReadCalls(); d != 1 || r != 1 {
-		t.Fatalf("期望: 并行不放大调用 deviceCalls=1 readCalls=1；实测: %d %d", d, r)
+		t.Fatalf("期望: 并发不放大调用 deviceCalls=1 readCalls=1；实测: %d %d", d, r)
 	}
 }
 
 func TestP2_NoGoroutineLeak(t *testing.T) {
 	e := newEnv(40)
-	time.Sleep(150 * time.Millisecond)
+	// 基线：轮询等 goroutine 数稳定（连续 3 次 50ms 读数相同，最多等 5s）
 	before := runtime.NumGoroutine()
+	stable := 0
+	pollUntil(func() bool {
+		cur := runtime.NumGoroutine()
+		if cur == before {
+			stable++
+		} else {
+			before, stable = cur, 1
+		}
+		return stable >= 3
+	}, 5*time.Second)
 	for i := 0; i < 10; i++ {
 		_ = e.get(t, "/devices/"+devID(i+1)+"/latest")
 	}
-	time.Sleep(200 * time.Millisecond)
-	after := runtime.NumGoroutine()
-	if after > before+2 {
-		t.Fatalf("期望: 10 次请求后 goroutine 数量不增长（≤%d）；实测: %d", before+2, after)
+	// 收尾是异步的：轮询等它回落到基线内（最长 5s、间隔 50ms），等不到即判泄漏
+	ok := pollUntil(func() bool { return runtime.NumGoroutine() <= before+2 }, 5*time.Second)
+	if after := runtime.NumGoroutine(); !ok || after > before+2 {
+		t.Fatalf("期望: 10 次请求后 goroutine 5s 内回落到 ≤%d（基线 %d+2）；实测: %d", before+2, before, after)
 	}
 }
 
@@ -297,16 +322,19 @@ func TestP2_NoGoroutineLeak(t *testing.T) {
 // ---------------------------------------------------------------------------
 
 func TestB1_Deadline504WithinBudget(t *testing.T) {
+	// 下游延迟 800ms 远大于 250ms 预算：预算必先到，出口唯一，不掺墙钟判定。
 	e := newEnv(40)
-	e.st.SetDelay(400 * time.Millisecond)
-	start := time.Now()
+	e.st.SetDelay(800 * time.Millisecond)
 	rec := e.get(t, "/devices/DEV-0004/latest")
-	el := time.Since(start)
 	if rec.Code != 504 {
 		t.Fatalf("期望: 504；实测: %d", rec.Code)
 	}
-	if el > 420*time.Millisecond {
-		t.Fatalf("期望: 250ms 预算到点即回（≤420ms）；实测: %v", el)
+	seen, rem := e.st.DeadlineSeen()
+	if seen < 1 {
+		t.Fatalf("期望: 下游 ctx 带 deadline（250ms 预算接到后端调用）；实测: 未观察到 deadline")
+	}
+	if rem > 250*time.Millisecond || rem < 100*time.Millisecond {
+		t.Fatalf("期望: 下游 deadline 剩余 ≤250ms 预算且 >100ms（未提前耗尽）；实测: %v", rem)
 	}
 	if m := e.bodyMap(t, rec); m["code"] != "DEADLINE_EXCEEDED" {
 		t.Fatalf("期望: code=DEADLINE_EXCEEDED；实测: %v", m["code"])
@@ -318,7 +346,7 @@ func TestB1_Deadline504WithinBudget(t *testing.T) {
 
 func TestB2_NoRetryAmplification(t *testing.T) {
 	e := newEnv(40)
-	e.st.SetDelay(400 * time.Millisecond)
+	e.st.SetDelay(800 * time.Millisecond)
 	rec := e.get(t, "/devices/DEV-0006/latest")
 	if rec.Code != 504 {
 		t.Fatalf("期望: 504；实测: %d", rec.Code)
@@ -330,18 +358,21 @@ func TestB2_NoRetryAmplification(t *testing.T) {
 
 func TestB3_ClientCancelPropagates(t *testing.T) {
 	e := newEnv(40)
-	e.st.SetDelay(300 * time.Millisecond)
+	e.st.SetDelay(600 * time.Millisecond)
 	ctx, cancel := context.WithCancel(context.Background())
-	time.AfterFunc(30*time.Millisecond, cancel)
+	defer cancel()
+	// 取消时刻不用定时器猜：轮询等到后端确实在飞了再取消
+	go func() {
+		pollUntil(func() bool { return e.st.InFlight() >= 1 }, 5*time.Second)
+		cancel()
+	}()
 	rec := httptest.NewRecorder()
-	start := time.Now()
 	e.h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/devices/DEV-0008/latest", nil).WithContext(ctx))
-	el := time.Since(start)
-	if el > 200*time.Millisecond {
-		t.Fatalf("期望: 客户端取消后立即收敛（≤200ms）；实测: %v", el)
+	if got := e.st.CancelSeen(); got < 1 {
+		t.Fatalf("期望: fake backend 观察到 ctx.Err()==context.Canceled（次数 ≥1）；实测: %d", got)
 	}
-	if e.st.Cancels() < 1 {
-		t.Fatalf("期望: 后端调用被取消（cancels≥1）；实测: %d", e.st.Cancels())
+	if got := e.st.Cancels(); got < 1 {
+		t.Fatalf("期望: 后端调用被取消（cancels≥1）；实测: %d", got)
 	}
 	if rec.Code == 200 {
 		t.Fatalf("期望: 取消后不回 200；实测: %d", rec.Code)

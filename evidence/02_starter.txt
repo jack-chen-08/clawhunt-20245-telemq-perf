@@ -1,5 +1,5 @@
 # starter 验收器实跑（应 4/15，11 红）
-# at 2026-12-29T13:55:30+0800
+# at 相对时点 T0（本文件不声明绝对日期；各块按执行顺序排列）
 
 ## verifier: TARGET=02_starter
 $ # exit=1
@@ -9,8 +9,8 @@ passed=4 failed=11
   FAIL TestN1_SingleRequestBackendCalls: --- FAIL: TestN1_SingleRequestBackendCalls (0.01s)
   FAIL TestN3_ConcurrentNoCrossTalk: --- FAIL: TestN3_ConcurrentNoCrossTalk (0.01s)
   FAIL TestP1_ParallelDeviceAndReadings: --- FAIL: TestP1_ParallelDeviceAndReadings (0.70s)
-  FAIL TestB1_Deadline504WithinBudget: --- FAIL: TestB1_Deadline504WithinBudget (2.00s)
-  FAIL TestB2_NoRetryAmplification: --- FAIL: TestB2_NoRetryAmplification (2.00s)
+  FAIL TestB1_Deadline504WithinBudget: --- FAIL: TestB1_Deadline504WithinBudget (4.01s)
+  FAIL TestB2_NoRetryAmplification: --- FAIL: TestB2_NoRetryAmplification (4.01s)
   FAIL TestE1_EncodeLatestAppendsToDst: --- FAIL: TestE1_EncodeLatestAppendsToDst (0.00s)
   FAIL TestE2_EncodeAllocsBudget: --- FAIL: TestE2_EncodeAllocsBudget (0.00s)
   FAIL TestE3_UpstreamFaultSanitized: --- FAIL: TestE3_UpstreamFaultSanitized (0.00s)

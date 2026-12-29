@@ -29,8 +29,8 @@
 ## 7 处缺陷（starter 原样交付，`grep -n BUG 02_starter/internal/httpapi/handler.go`）
 
 1. **P1 单请求 5 次后端** — 每次 200 打 1 次 `Device` + 4 次 `ReadingAt`；期望 2 次（设备 1 + 整批读数 1）。
-2. **P2 两路串行** — 设备信息与读数串行相加（140ms 注入下 701ms）；期望两路并发 < 240ms。
-3. **P3 预算空转** — 250ms 预算没有接到下游，400ms 注入下等 2.0s 回 200；期望 ≤ 250ms 回 `504 DEADLINE_EXCEEDED`。
+2. **P2 两路串行** — 设备信息与读数串行相加（140ms 注入下 701ms）；期望两路同时在飞：fake backend 观测到的最大并发 `PeakInFlight() ≥ 2`（串行实现恒 ≤1）。
+3. **P3 预算空转** — 250ms 预算没有接到下游，400ms 注入下等 2.0s 回 200；期望把 250ms 预算接到下游 ctx（backend 观察到 deadline 且剩余 ≤250ms），到点回 `504 DEADLINE_EXCEEDED`。
 4. **P4 编码分配 + 丢前缀** — `EncodeLatest` 走 `encoding/json`（2.00 allocs/次）且忽略传入 `dst`；期望 ≤ 0.5 allocs/次并保留前缀。
 5. **P5 日志拼接分配** — `AppendLog` 用字符串拼接（2.00 allocs/次）；期望 ≤ 0.5 allocs/次零分配。
 6. **P6 探针恒 0** — `BackendCalls()` / `BudgetHits()` 恒返 0；期望等于真实发生的调用数 / 超预算次数。
@@ -65,11 +65,11 @@ python3 verify_sources.py                                            # 源码清
 
 一句话口径：starter 4/15（11 红），reference 与两例等价实现 15/15（exit 0），7 例半成品与 2 例规避解各在自己对应断言上变红（exit 1）。
 
-## v2 证据闸（2026-12-29）
+## v2 证据闸（定稿批次；不声明绝对日期）
 
 | 项 | 实测 | 退出码 |
 |---|---|---|
-| `python3 ~/work/B5母版_四态_20261229_v2/scripts/verify_manifest.py evidence/manifest.json --root .` | 8 条 criterion 全 PASS → `RESULT: READY_FOR_HUMAN_REVIEW` | 0 |
-| `python3 ~/work/B5母版_四态_20261229_v2/scripts/preflight.py .` | `hold=0 review=54` → `RESULT: REVIEW`（54 条全是 `.go` 不在 policy 扫描后缀表，`UNSCANNED_TYPE`；hold=0） | 0 |
+| `python3 <四态母版>/scripts/verify_manifest.py evidence/manifest.json --root .` | 8 条 criterion 全 PASS → `RESULT: READY_FOR_HUMAN_REVIEW` | 0 |
+| `python3 <四态母版>/scripts/preflight.py .` | `hold=0 review=68` → `RESULT: REVIEW`（68 条全是 `.go` 不在 policy 扫描后缀表，`UNSCANNED_TYPE`；hold=0） | 0 |
 | `python3 verify_sources.py` | 清单文件数 / 实测对齐（见 `evidence/07_sources.txt`） | 0 |
 | `python3 scripts/gen_sha256sums.py . --check` | `SHA256SUMS OK` | 0 |

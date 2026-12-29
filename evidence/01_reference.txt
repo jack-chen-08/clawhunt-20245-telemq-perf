@@ -1,5 +1,5 @@
 # reference 验收器实跑（应 15/15）
-# at 2026-12-29T13:55:19+0800
+# at 相对时点 T0（本文件不声明绝对日期；各块按执行顺序排列）
 
 ## verifier: TARGET=03_reference
 $ # exit=0
