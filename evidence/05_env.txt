@@ -1,0 +1,35 @@
+# 环境与复现稳定性
+# at 2026-12-29T13:56:00+0800
+
+## toolchain
+$ # exit=0
+go version go1.26.8 linux/amd64
+Linux 6.18.33.2-microsoft-standard-WSL2
+Python 3.13.18
+git version 2.53.0
+
+## 独立启动：go run ./cmd/api（两次同设备请求 + 404/400/405 契约）
+$ # exit=0
+/devices/DEV-0005/latest -> 200 {"device":"DEV-0005","site":"站 5","count":4,"total":226,"max":88,"readings":[{"metric":"temp","value":25,"seq":1},{"metric":"hum","value":46,"seq":2},{"metric":"bat","value":67,"seq":3},{"metric":"sig","value":88,"seq":4}]}
+/devices/DEV-0005/latest -> 200 {"device":"DEV-0005","site":"站 5","count":4,"total":226,"max":88,"readings":[{"metric":"temp","value":25,"seq":1},{"metric":"hum","value":46,"seq":2},{"metric":"bat","value":67,"seq":3},{"metric":"sig","value":88,"seq":4}]}
+/devices/DEV-9999/latest -> 404 {"code":"NOT_FOUND","id":"DEV-9999"}
+/devices -> 400 {"code":"BAD_ID","id":""}
+/devices/DEV-0005 -> 400 {"code":"BAD_ID","id":""}
+/devices/DEV-0005/other -> 400 {"code":"BAD_ID","id":""}
+POST /devices/DEV-0005/latest -> 405 {"code":"METHOD_NOT_ALLOWED","id":""}
+
+## verifier 连跑第 1 次
+$ # exit=0
+target=/home/ubuntuuser/work/b5/won/20245/pkg/03_reference
+go test exit=0
+passed=15 failed=0
+
+## verifier 连跑第 2 次
+$ # exit=0
+target=/home/ubuntuuser/work/b5/won/20245/pkg/03_reference
+go test exit=0
+passed=15 failed=0
+
+## 两次输出是否逐字相同
+$ # exit=0
+same=True

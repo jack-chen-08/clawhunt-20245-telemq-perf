@@ -1,0 +1,12 @@
+# reference 验收器实跑（应 15/15）
+# at 2026-12-29T13:55:19+0800
+
+## verifier: TARGET=03_reference
+$ # exit=0
+target=/home/ubuntuuser/work/b5/won/20245/pkg/03_reference
+go test exit=0
+passed=15 failed=0
+
+## go vet ./... && go build ./...
+$ # exit=0
+

@@ -1,0 +1,18 @@
+# 四态实跑 evidence（2026-12-29T14:00:11+08:00）
+
+- reference (03_reference) → exit 0；15 passed / 0 failed
+- starter (02_starter) → exit 1；4 passed / 11 failed
+- alt_1 (variants/alt_1) → exit 0；15 passed / 0 failed
+- alt_2 (variants/alt_2) → exit 0；15 passed / 0 failed
+- semi_d1 (variants/semi_d1) → exit 1；11 passed / 4 failed
+- semi_d2 (variants/semi_d2) → exit 1；14 passed / 1 failed
+- semi_d3 (variants/semi_d3) → exit 1；12 passed / 3 failed
+- semi_d4 (variants/semi_d4) → exit 1；13 passed / 2 failed
+- semi_d5 (variants/semi_d5) → exit 1；14 passed / 1 failed
+- semi_d6 (variants/semi_d6) → exit 1；11 passed / 4 failed
+- semi_d7 (variants/semi_d7) → exit 1；14 passed / 1 failed
+- cheat_1 (mutants/cheat_1) → exit 1；14 passed / 1 failed
+- cheat_2 (mutants/cheat_2) → exit 1；12 passed / 3 failed
+
+一句话口径：13 例四态——reference 与 alt_1/alt_2 三例 15/15 且 exit 0；starter 与 7 例半成品、2 例规避解共 10 例均 exit 1（各自在对应断言上红）。
+机器可读版：matrix.json；人读版：evidence/04_matrix.txt；复跑：python3 tools/matrix.py

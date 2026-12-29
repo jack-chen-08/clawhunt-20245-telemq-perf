@@ -1,0 +1,226 @@
+{
+ "schema_version": "1.0",
+ "project": "20245 · 设备遥测最新快照服务 telemq（B5 性能优化 · Go 1.22）",
+ "scope_reviewed": {
+  "by": "梁文倩",
+  "at": "2026-12-29",
+  "report": "evidence/review_scope_20261229.md"
+ },
+ "rights_privacy_reviewed": {
+  "by": "梁文倩",
+  "at": "2026-12-29",
+  "report": "evidence/review_rights_20261229.md"
+ },
+ "files": [
+  {
+   "path": "README.md",
+   "sha256": "8517f041b5e6709a1527abde8093903f28bf040ddd45cf406776e2bfec4ff55f"
+  },
+  {
+   "path": "RUN_LOG.md",
+   "sha256": "c62458b7d4f21f25fbda25853aa777362fdd8b144aaf182ebbc42fbdb7e971e1"
+  },
+  {
+   "path": "PROVENANCE.md",
+   "sha256": "e04f19427c07c553c01bfe56513ab91c2c0959ec76705984dc6f6003314756bb"
+  },
+  {
+   "path": "RIGHTS.md",
+   "sha256": "5074c450aaf4a56ac4a8a55c6afc671b63c3a9585e6e5c53bca095297e6d489e"
+  },
+  {
+   "path": "SOURCES.md",
+   "sha256": "09f92f0a693fe5cc3ce2818738aa7bce5e2cd0d80d263cf74be1629d2b576770"
+  },
+  {
+   "path": "01_requirement/需求说明.md",
+   "sha256": "235e82cc05c0757c5d64afbd620c02474475d5c14031f9da5701f80f851c9d00"
+  },
+  {
+   "path": "01_requirement/AC.md",
+   "sha256": "6567950c970c8995efeac74da907c08b26dbc86f82d2f5c345f9c56eeb15378e"
+  },
+  {
+   "path": "01_requirement/REQ.md",
+   "sha256": "f9767c34a5dbb35f7ca65e76d146b82fd37ec4057713f6dbca9b9fd05c8dc721"
+  },
+  {
+   "path": "04_verifier/verifier_test.go",
+   "sha256": "92d5d2ad71675de39d5ba944197cbaad0048b9bd920fd2712e7c2c440707d316"
+  },
+  {
+   "path": "04_verifier/run_verifier.py",
+   "sha256": "0332b1a19f60920343be138b317fa12bb1ce36273cdaa8fd0dae5c4915f3660f"
+  },
+  {
+   "path": "04_verifier/rubric.md",
+   "sha256": "5e798348ff053d5b7d681cba671539b186cdd8b10584ac5c9e7abf4bb5d342ad"
+  },
+  {
+   "path": "04_verifier/REVIEW.md",
+   "sha256": "60114191acf081331ec91bd87580765b2603f7aaf0114582bd249ccedbe258c2"
+  },
+  {
+   "path": "matrix.json",
+   "sha256": "98a63a415f543075852f38831d41d0e9558e366e4772b0ee2e293b5ba0f3791e"
+  },
+  {
+   "path": "evidence/04_matrix.txt",
+   "sha256": "0c3145c05f8ff467b5fcc7f4e7f550dcbc8ae7342993514853debe4edc37ef24"
+  },
+  {
+   "path": "evidence/four_state_summary.txt",
+   "sha256": "e5353c623c3f3eb3fe201c541f6fa5bf028e8e1405990a2e0dbe3f5cd1baf930"
+  },
+  {
+   "path": "evidence/review_scope_20261229.md",
+   "sha256": "14b942bab1e818f6f575f6da298276ef2558d1c31e0baf8339d2d698c9a7d5b5"
+  },
+  {
+   "path": "evidence/review_rights_20261229.md",
+   "sha256": "508609bd20b94c9c53b659387501cff3510da94115caca4928b6aba22946ea5f"
+  },
+  {
+   "path": "05_license/LICENSE",
+   "sha256": "57a539600969819075dfc3e9a3af0ecce83f6da5ae9a425ff7faf8f54553f8c0"
+  }
+ ],
+ "criteria": [
+  {
+   "id": "C01",
+   "requirement": "一、回归：既有接口行为不被改动（契约 200 字段集 / 404 / 400 / 405 / 日志行格式，V01 六个子断言）",
+   "check": "cd 04_verifier && TARGET=../03_reference python3 run_verifier.py（TestR_Contract）",
+   "status": "PASS",
+   "observed_result": "reference 15/15 exit 0（V01 六个 t.Run 子项全过）",
+   "evidence": [
+    {
+     "path": "evidence/01_reference.txt",
+     "locator": "行 4–8（passed=15 failed=0）"
+    },
+    {
+     "path": "evidence/four_state_summary.txt",
+     "locator": "行 3（reference exit 0）"
+    }
+   ]
+  },
+  {
+   "id": "C02",
+   "requirement": "二、每次请求的后端调用次数不随设备数增长，且同一设备重复请求不得命中缓存（P1，V02/V03/V04）",
+   "check": "cd 04_verifier && TARGET=../03_reference python3 run_verifier.py（TestN1/N2/N3）",
+   "status": "PASS",
+   "observed_result": "reference 15/15；starter 红 V02 V04（11 红）；alt_1 15/15",
+   "evidence": [
+    {
+     "path": "evidence/04_matrix.txt",
+     "locator": "starter 与 cheat_1 的 failed_cases"
+    },
+    {
+     "path": "evidence/four_state_summary.txt",
+     "locator": "行 4 starter、行 14 cheat_1"
+    }
+   ]
+  },
+  {
+   "id": "C03",
+   "requirement": "三、设备与读数两路取数并行、不泄漏 goroutine（P2，V05 单次 ≤240ms、V06 增长 ≤2）",
+   "check": "cd 04_verifier && TARGET=../03_reference python3 run_verifier.py（TestP1、TestP2）",
+   "status": "PASS",
+   "observed_result": "reference 15/15；semi_d2 只红 V05（14/1）；starter 红 V05（4/11）",
+   "evidence": [
+    {
+     "path": "evidence/04_matrix.txt",
+     "locator": "semi_d2 块 failed_cases=[TestP1_ParallelDeviceAndReadings]"
+    },
+    {
+     "path": "evidence/four_state_summary.txt",
+     "locator": "行 8 semi_d2"
+    }
+   ]
+  },
+  {
+   "id": "C04",
+   "requirement": "四、超预算按剩余时间回 504，不靠重试放大，客户端取消能传播（P3，V07/V08/V09）",
+   "check": "cd 04_verifier && TARGET=../03_reference python3 run_verifier.py（TestB1/B2/B3）",
+   "status": "PASS",
+   "observed_result": "reference 15/15；cheat_2（预算放宽）红 V07 V08 V15；semi_d3 红 V07 V08 V15",
+   "evidence": [
+    {
+     "path": "evidence/04_matrix.txt",
+     "locator": "cheat_2 块 failed_cases 三行"
+    },
+    {
+     "path": "evidence/four_state_summary.txt",
+     "locator": "行 15 cheat_2"
+    }
+   ]
+  },
+  {
+   "id": "C05",
+   "requirement": "五、编码保留 dst 前缀且零额外分配（P4，V10/V11 ≤0.5 allocs）",
+   "check": "cd 04_verifier && TARGET=../03_reference python3 run_verifier.py（TestE1、TestE2）",
+   "status": "PASS",
+   "observed_result": "reference 15/15；semi_d4 红 V10 V11（13/2）",
+   "evidence": [
+    {
+     "path": "evidence/04_matrix.txt",
+     "locator": "semi_d4 块 failed_cases 两行"
+    },
+    {
+     "path": "evidence/four_state_summary.txt",
+     "locator": "行 10 semi_d4"
+    }
+   ]
+  },
+  {
+   "id": "C06",
+   "requirement": "六、日志行文本固定且 ≤0.5 allocs（P5，V13）",
+   "check": "cd 04_verifier && TARGET=../03_reference python3 run_verifier.py（TestE4）",
+   "status": "PASS",
+   "observed_result": "reference 15/15；semi_d5 只红 V13（14/1）",
+   "evidence": [
+    {
+     "path": "evidence/04_matrix.txt",
+     "locator": "semi_d5 块 failed_cases=[TestE4_LogLineAllocs]"
+    },
+    {
+     "path": "evidence/four_state_summary.txt",
+     "locator": "行 11 semi_d5"
+    }
+   ]
+  },
+  {
+   "id": "C07",
+   "requirement": "七、探针读数可被断言直接读到：BackendCalls=2 / BudgetHits 按 504 次数精确递增（P6，V14/V15）",
+   "check": "cd 04_verifier && TARGET=../03_reference python3 run_verifier.py（TestQ1、TestQ2）",
+   "status": "PASS",
+   "observed_result": "reference 15/15；semi_d6 红 V02 V07 V14 V15（11/4）",
+   "evidence": [
+    {
+     "path": "evidence/04_matrix.txt",
+     "locator": "semi_d6 块 failed_cases 四行"
+    },
+    {
+     "path": "evidence/four_state_summary.txt",
+     "locator": "行 12 semi_d6"
+    }
+   ]
+  },
+  {
+   "id": "C08",
+   "requirement": "八、上游错误脱敏：502 + UPSTREAM_FAILED，响应体不含内网地址/分片/拒绝字样（P7，V12）",
+   "check": "cd 04_verifier && TARGET=../03_reference python3 run_verifier.py（TestE3）",
+   "status": "PASS",
+   "observed_result": "reference 15/15；semi_d7 只红 V12（14/1）；starter 红 V12",
+   "evidence": [
+    {
+     "path": "evidence/04_matrix.txt",
+     "locator": "semi_d7 块 failed_cases=[TestE3_UpstreamFaultSanitized]"
+    },
+    {
+     "path": "evidence/review_rights_20261229.md",
+     "locator": "第 3 条（合成地址 10.0.0.9 仅用于 V12 断言）"
+    }
+   ]
+  }
+ ]
+}

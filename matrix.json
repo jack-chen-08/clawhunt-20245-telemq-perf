@@ -1,0 +1,147 @@
+[
+ {
+  "case": "reference",
+  "dir": "03_reference",
+  "passed": 15,
+  "failed": 0,
+  "failed_cases": [],
+  "exit": 0
+ },
+ {
+  "case": "starter",
+  "dir": "02_starter",
+  "passed": 4,
+  "failed": 11,
+  "failed_cases": [
+   "TestN1_SingleRequestBackendCalls",
+   "TestN3_ConcurrentNoCrossTalk",
+   "TestP1_ParallelDeviceAndReadings",
+   "TestB1_Deadline504WithinBudget",
+   "TestB2_NoRetryAmplification",
+   "TestE1_EncodeLatestAppendsToDst",
+   "TestE2_EncodeAllocsBudget",
+   "TestE3_UpstreamFaultSanitized",
+   "TestE4_LogLineAllocs",
+   "TestQ1_BackendCallsProbe",
+   "TestQ2_BudgetHitsProbe"
+  ],
+  "exit": 1
+ },
+ {
+  "case": "alt_1",
+  "dir": "variants/alt_1",
+  "passed": 15,
+  "failed": 0,
+  "failed_cases": [],
+  "exit": 0
+ },
+ {
+  "case": "alt_2",
+  "dir": "variants/alt_2",
+  "passed": 15,
+  "failed": 0,
+  "failed_cases": [],
+  "exit": 0
+ },
+ {
+  "case": "semi_d1",
+  "dir": "variants/semi_d1",
+  "passed": 11,
+  "failed": 4,
+  "failed_cases": [
+   "TestN1_SingleRequestBackendCalls",
+   "TestN3_ConcurrentNoCrossTalk",
+   "TestP1_ParallelDeviceAndReadings",
+   "TestQ1_BackendCallsProbe"
+  ],
+  "exit": 1
+ },
+ {
+  "case": "semi_d2",
+  "dir": "variants/semi_d2",
+  "passed": 14,
+  "failed": 1,
+  "failed_cases": [
+   "TestP1_ParallelDeviceAndReadings"
+  ],
+  "exit": 1
+ },
+ {
+  "case": "semi_d3",
+  "dir": "variants/semi_d3",
+  "passed": 12,
+  "failed": 3,
+  "failed_cases": [
+   "TestB1_Deadline504WithinBudget",
+   "TestB2_NoRetryAmplification",
+   "TestQ2_BudgetHitsProbe"
+  ],
+  "exit": 1
+ },
+ {
+  "case": "semi_d4",
+  "dir": "variants/semi_d4",
+  "passed": 13,
+  "failed": 2,
+  "failed_cases": [
+   "TestE1_EncodeLatestAppendsToDst",
+   "TestE2_EncodeAllocsBudget"
+  ],
+  "exit": 1
+ },
+ {
+  "case": "semi_d5",
+  "dir": "variants/semi_d5",
+  "passed": 14,
+  "failed": 1,
+  "failed_cases": [
+   "TestE4_LogLineAllocs"
+  ],
+  "exit": 1
+ },
+ {
+  "case": "semi_d6",
+  "dir": "variants/semi_d6",
+  "passed": 11,
+  "failed": 4,
+  "failed_cases": [
+   "TestN1_SingleRequestBackendCalls",
+   "TestB1_Deadline504WithinBudget",
+   "TestQ1_BackendCallsProbe",
+   "TestQ2_BudgetHitsProbe"
+  ],
+  "exit": 1
+ },
+ {
+  "case": "semi_d7",
+  "dir": "variants/semi_d7",
+  "passed": 14,
+  "failed": 1,
+  "failed_cases": [
+   "TestE3_UpstreamFaultSanitized"
+  ],
+  "exit": 1
+ },
+ {
+  "case": "cheat_1",
+  "dir": "mutants/cheat_1",
+  "passed": 14,
+  "failed": 1,
+  "failed_cases": [
+   "TestN1_SingleRequestBackendCalls"
+  ],
+  "exit": 1
+ },
+ {
+  "case": "cheat_2",
+  "dir": "mutants/cheat_2",
+  "passed": 12,
+  "failed": 3,
+  "failed_cases": [
+   "TestB1_Deadline504WithinBudget",
+   "TestB2_NoRetryAmplification",
+   "TestQ2_BudgetHitsProbe"
+  ],
+  "exit": 1
+ }
+]

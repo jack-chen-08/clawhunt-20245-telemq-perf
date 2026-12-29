@@ -1,0 +1,33 @@
+# starter 验收器实跑（应 4/15，11 红）
+# at 2026-12-29T13:55:30+0800
+
+## verifier: TARGET=02_starter
+$ # exit=1
+target=/home/ubuntuuser/work/b5/won/20245/pkg/02_starter
+go test exit=1
+passed=4 failed=11
+  FAIL TestN1_SingleRequestBackendCalls: --- FAIL: TestN1_SingleRequestBackendCalls (0.01s)
+  FAIL TestN3_ConcurrentNoCrossTalk: --- FAIL: TestN3_ConcurrentNoCrossTalk (0.01s)
+  FAIL TestP1_ParallelDeviceAndReadings: --- FAIL: TestP1_ParallelDeviceAndReadings (0.70s)
+  FAIL TestB1_Deadline504WithinBudget: --- FAIL: TestB1_Deadline504WithinBudget (2.00s)
+  FAIL TestB2_NoRetryAmplification: --- FAIL: TestB2_NoRetryAmplification (2.00s)
+  FAIL TestE1_EncodeLatestAppendsToDst: --- FAIL: TestE1_EncodeLatestAppendsToDst (0.00s)
+  FAIL TestE2_EncodeAllocsBudget: --- FAIL: TestE2_EncodeAllocsBudget (0.00s)
+  FAIL TestE3_UpstreamFaultSanitized: --- FAIL: TestE3_UpstreamFaultSanitized (0.00s)
+  FAIL TestE4_LogLineAllocs: --- FAIL: TestE4_LogLineAllocs (0.00s)
+  FAIL TestQ1_BackendCallsProbe: --- FAIL: TestQ1_BackendCallsProbe (0.01s)
+  FAIL TestQ2_BudgetHitsProbe: --- FAIL: TestQ2_BudgetHitsProbe (4.01s)
+
+## go vet ./... && go build ./...
+$ # exit=0
+
+
+## grep -n 'BUG(' internal/httpapi/handler.go
+$ # exit=0
+50:// BUG(日志热路径): 拼字符串每次请求多次分配，缓冲区复用白做。
+58:	// BUG(预算空转): ctx 直接透传，250ms 预算没有接到下游
+80:// BUG(探针失真): 计数还在累加，探针恒返 0，看板一片绿。
+129:		// BUG(错误脱敏): 上游原始错误串直接回显给调用方
+145:		// BUG(N+1): 逐条读数打后端，设备有几条读数就打几次
+156:	// BUG(串行): 两路后端调用前后脚排队，延迟直接相加
+241:	// BUG(热路径分配): 走 encoding/json，既丢了 dst 前缀，每次调用还多次分配

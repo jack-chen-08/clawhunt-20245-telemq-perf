@@ -1,0 +1,7 @@
+# 源码清单核对实跑（verify_sources.py）
+# at 2026-12-29
+$ python3 verify_sources.py
+checked=100 bad=0 extra=0 bytes=275751 manifest_count=100 manifest_bytes=275751
+RESULT: OK
+
+说明：source-manifest.json 收 100 个文件（排除 source-manifest.json / verify_sources.py / evidence/07_sources.txt / evidence/SHA256SUMS.txt），逐文件比 sha256 与字节数；extra=0 表示盘上无未登记文件。

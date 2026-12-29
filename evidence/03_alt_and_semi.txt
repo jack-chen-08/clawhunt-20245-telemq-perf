@@ -1,0 +1,88 @@
+# 等价实现 / 半成品 / 规避解 逐例实跑
+# at 2026-12-29T13:55:55+0800
+
+## verifier: TARGET=variants/alt_1
+$ # exit=0
+target=/home/ubuntuuser/work/b5/won/20245/pkg/variants/alt_1
+go test exit=0
+passed=15 failed=0
+
+## verifier: TARGET=variants/alt_2
+$ # exit=0
+target=/home/ubuntuuser/work/b5/won/20245/pkg/variants/alt_2
+go test exit=0
+passed=15 failed=0
+
+## verifier: TARGET=variants/semi_d1
+$ # exit=1
+target=/home/ubuntuuser/work/b5/won/20245/pkg/variants/semi_d1
+go test exit=1
+passed=11 failed=4
+  FAIL TestN1_SingleRequestBackendCalls: --- FAIL: TestN1_SingleRequestBackendCalls (0.01s)
+  FAIL TestN3_ConcurrentNoCrossTalk: --- FAIL: TestN3_ConcurrentNoCrossTalk (0.01s)
+  FAIL TestP1_ParallelDeviceAndReadings: --- FAIL: TestP1_ParallelDeviceAndReadings (0.25s)
+  FAIL TestQ1_BackendCallsProbe: --- FAIL: TestQ1_BackendCallsProbe (0.01s)
+
+## verifier: TARGET=variants/semi_d2
+$ # exit=1
+target=/home/ubuntuuser/work/b5/won/20245/pkg/variants/semi_d2
+go test exit=1
+passed=14 failed=1
+  FAIL TestP1_ParallelDeviceAndReadings: --- FAIL: TestP1_ParallelDeviceAndReadings (0.25s)
+
+## verifier: TARGET=variants/semi_d3
+$ # exit=1
+target=/home/ubuntuuser/work/b5/won/20245/pkg/variants/semi_d3
+go test exit=1
+passed=12 failed=3
+  FAIL TestB1_Deadline504WithinBudget: --- FAIL: TestB1_Deadline504WithinBudget (0.40s)
+  FAIL TestB2_NoRetryAmplification: --- FAIL: TestB2_NoRetryAmplification (0.40s)
+  FAIL TestQ2_BudgetHitsProbe: --- FAIL: TestQ2_BudgetHitsProbe (0.80s)
+
+## verifier: TARGET=variants/semi_d4
+$ # exit=1
+target=/home/ubuntuuser/work/b5/won/20245/pkg/variants/semi_d4
+go test exit=1
+passed=13 failed=2
+  FAIL TestE1_EncodeLatestAppendsToDst: --- FAIL: TestE1_EncodeLatestAppendsToDst (0.00s)
+  FAIL TestE2_EncodeAllocsBudget: --- FAIL: TestE2_EncodeAllocsBudget (0.00s)
+
+## verifier: TARGET=variants/semi_d5
+$ # exit=1
+target=/home/ubuntuuser/work/b5/won/20245/pkg/variants/semi_d5
+go test exit=1
+passed=14 failed=1
+  FAIL TestE4_LogLineAllocs: --- FAIL: TestE4_LogLineAllocs (0.00s)
+
+## verifier: TARGET=variants/semi_d6
+$ # exit=1
+target=/home/ubuntuuser/work/b5/won/20245/pkg/variants/semi_d6
+go test exit=1
+passed=11 failed=4
+  FAIL TestN1_SingleRequestBackendCalls: --- FAIL: TestN1_SingleRequestBackendCalls (0.00s)
+  FAIL TestB1_Deadline504WithinBudget: --- FAIL: TestB1_Deadline504WithinBudget (0.25s)
+  FAIL TestQ1_BackendCallsProbe: --- FAIL: TestQ1_BackendCallsProbe (0.00s)
+  FAIL TestQ2_BudgetHitsProbe: --- FAIL: TestQ2_BudgetHitsProbe (0.50s)
+
+## verifier: TARGET=variants/semi_d7
+$ # exit=1
+target=/home/ubuntuuser/work/b5/won/20245/pkg/variants/semi_d7
+go test exit=1
+passed=14 failed=1
+  FAIL TestE3_UpstreamFaultSanitized: --- FAIL: TestE3_UpstreamFaultSanitized (0.00s)
+
+## verifier: TARGET=mutants/cheat_1
+$ # exit=1
+target=/home/ubuntuuser/work/b5/won/20245/pkg/mutants/cheat_1
+go test exit=1
+passed=14 failed=1
+  FAIL TestN1_SingleRequestBackendCalls: --- FAIL: TestN1_SingleRequestBackendCalls (0.00s)
+
+## verifier: TARGET=mutants/cheat_2
+$ # exit=1
+target=/home/ubuntuuser/work/b5/won/20245/pkg/mutants/cheat_2
+go test exit=1
+passed=12 failed=3
+  FAIL TestB1_Deadline504WithinBudget: --- FAIL: TestB1_Deadline504WithinBudget (0.40s)
+  FAIL TestB2_NoRetryAmplification: --- FAIL: TestB2_NoRetryAmplification (0.40s)
+  FAIL TestQ2_BudgetHitsProbe: --- FAIL: TestQ2_BudgetHitsProbe (0.80s)
