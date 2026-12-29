@@ -88,7 +88,7 @@
     },
     {
       "path": "04_verifier/REVIEW.md",
-      "sha256": "0079308b9e608e51d49d269d499cd0aae342d6859eb20b98efae5c521136b17a",
+      "sha256": "98fc401bfca13ed3209070ebef9a5072e0d8ffbef956e939871d628d79eadb99",
       "bytes": 2193
     },
     {
@@ -203,7 +203,7 @@
     },
     {
       "path": "evidence/manifest.json",
-      "sha256": "36d46234f724c58f72120598c4d3faf3335ef3e248d901411e2d186146637914",
+      "sha256": "027b99e05bf424bd00b31f9227fb53694e81aa1897800691aa2ffca9abcd287d",
       "bytes": 8816
     },
     {

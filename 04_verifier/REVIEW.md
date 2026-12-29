@@ -5,7 +5,7 @@
 ## 指纹（`evidence/06_review.txt` 实测）
 
 ```
-92d5d2ad71675de39d5ba944197cbaad0048b9bd920fd2712e7c2c440707d316  04_verifier/verifier_test.go
+94cb0eadf4bf936b9fd5dd88a3068366c916354afdd294b7298b91232512c049  04_verifier/verifier_test.go
 0332b1a19f60920343be138b317fa12bb1ce36273cdaa8fd0dae5c4915f3660f  04_verifier/run_verifier.py
 ```
 
